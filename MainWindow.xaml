@@ -1,0 +1,57 @@
+﻿<Window x:Class="vizprog_beadando.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Raktárkezelő Rendszer" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Fájl">
+                <MenuItem Header="Kilépés" Click="Kilepes_Click"/>
+            </MenuItem>
+            <MenuItem Header="Kezelés">
+                <MenuItem Header="Termékek"/>
+                <MenuItem Header="Kategóriák"/>
+            </MenuItem>
+            <MenuItem Header="Névjegy"/>
+        </Menu>
+
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button x:Name="UjTermekGomb" Content="Új Termék" Padding="5" Margin="2" Click="UjTermek_Click"/>
+                <Separator/>
+                <Button Content="Szerkesztés" Padding="5" Margin="2" Click="Szerkesztes_Click"/>
+                <Button Content="Törlés" Padding="5" Margin="2" Click="Torles_Click"/>
+                <Separator/>
+                <Label Content="Keresés: " VerticalAlignment="Center"/>
+                <TextBox x:Name="KeresoMezo" Width="150" Margin="2" VerticalAlignment="Center" TextChanged="TermekKereses"/>
+            </ToolBar>
+        </ToolBarTray>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock Text="Készen áll." />
+        </StatusBar>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Termékek listája" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <DataGrid x:Name="TermekekTabla" 
+                      Grid.Row="1" 
+                      AutoGenerateColumns="False" 
+                      CanUserAddRows="False"
+                      IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Azonosító" Binding="{Binding Id}" Width="80"/>
+                    <DataGridTextColumn Header="Termék Neve" Binding="{Binding Nev}" Width="*"/>
+                    <DataGridTextColumn Header="Egységár" Binding="{Binding Egysegar}" Width="100"/>
+                    <DataGridTextColumn Header="Mennyiség" Binding="{Binding RaktarKeszlet.Mennyiseg}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</Window>
